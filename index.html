@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOT FAR - Bandra's Sweet Escape</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      @font-face {
+        font-family: "Program Nar OT";
+        src: url("assets/fonts/Program_Nar_OT_Medium.otf") format("opentype");
+      }
+
+      @font-face {
+        font-family: "Obviously";
+        src: url("assets/fonts/Obviously_Narw_Semi.otf") format("opentype");
+      }
+
+      @font-face {
+        font-family: "Program OT";
+        src: url("assets/fonts/Program_OT_Medium.otf") format("opentype");
+      }
+
+      @font-face {
+        font-family: "Program Nar OT Regular";
+        src: url("assets/fonts/ProgramNarOT.otf") format("opentype");
+      }
+
+      @font-face {
+        font-family: "Program Nar OT Black";
+        src: url("assets/fonts/Program_Nar_OT_Black.otf") format("opentype");
+      }
+
+      .font-heading {
+        font-family: "Program Nar OT Black", sans-serif !important;
+      }
+
+      .font-heading1 {
+        font-family: "Program Nar OT Regular", sans-serif !important;
+      }
+
+      .font-desc {
+        font-family: "Obviously", sans-serif !important;
+      }
+
+      .font-btn {
+        font-family: "Program OT", sans-serif !important;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Obviously", sans-serif;
+        background-color: #fff4e9;
+      }
+
+      .gradient-text {
+        background: linear-gradient(to right, #000000, #dd1f31);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .btn-primary {
+        background-color: #dd1f31;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 15px;
+        font-size: 19px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #c11b2b;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: #dd1f31;
+        padding: 10px 20px;
+        border-radius: 15px;
+        font-size: 19px;
+        font-weight: 500;
+        border: 1px solid #dd1f31;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary-white {
+        background-color: transparent;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 15px;
+        font-size: 19px;
+        font-weight: 500;
+        border: 2px solid white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary-white:hover {
+        background-color: white;
+        color: #dd1f31;
+        transform: translateY(-2px);
+      }
+
+      .section-card {
+        background-color: #ffdce4;
+        border-radius: 30px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+
+      .section-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .instagram-post {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #f1f1f1;
+        transition: transform 0.3s ease;
+      }
+
+      .instagram-post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Bubble styles */
+      .instagram-label {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+        width: max-content;
+        max-width: 95%;
+      }
+
+      .instagram-label img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .label-pill {
+        background: #ffe45c;
+        padding: 12px 8px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        color: black;
+        white-space: nowrap;
+      }
+
+      .instagram-label.bottom-left {
+        bottom: 20px;
+        left: 5px;
+      }
+
+      .instagram-label.bottom-right {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+      }
+
+      .instagram-label.top-right {
+        top: 20px;
+        right: 30%;
+        bottom: auto;
+        left: auto;
+      }
+
+      .instagram-label.top-left {
+        top: 20px;
+        left: 20px;
+        bottom: auto;
+      }
+
+      @media (max-width: 768px) {
+        .instagram-post {
+          border-radius: 15px;
+        }
+
+        .gradient-text {
+          font-size: 48px !important;
+        }
+
+        .instagram-label {
+          gap: 8px;
+        }
+
+        .instagram-label img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .label-pill {
+          font-size: 13px;
+          padding: 8px 10px;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 1s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Experience Slider Custom Shape */
+      .experience-slider-container {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .experience-slider-container::before,
+      .experience-slider-container::after {
+        content: "";
+        position: absolute;
+        left: -10%;
+        width: 120%;
+        height: 45px;
+        background: white;
+        z-index: 10;
+      }
+
+      .experience-slider-container::before {
+        top: -2px;
+        border-bottom-left-radius: 50% 100%;
+        border-bottom-right-radius: 50% 100%;
+      }
+
+      .experience-slider-container::after {
+        bottom: -2px;
+        border-top-left-radius: 50% 100%;
+        border-top-right-radius: 50% 100%;
+      }
+
+      .swiper-wrapper {
+        transition-timing-function: linear !important;
+      }
+
+      .experience-slide img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+      }
+
+      /* Premium Swiper Animations */
+      .hero-swiper .swiper-slide {
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0.4;
+        transform: scale(0.85);
+        padding: 40px 0; /* Internal padding for safe animation area */
+      }
+
+      .hero-swiper .swiper-slide-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      @media (max-width: 768px) {
+        .hero-swiper .swiper-slide {
+          transform: scale(0.65);
+          padding: 0;
+        }
+        .hero-swiper .swiper-slide-active {
+          transform: scale(0.85); /* Smaller on mobile to prevent cutting */
+        }
+        .hero-swiper img {
+          width: auto !important;
+          margin: 0 auto;
+        }
+      }
+
+      /* Illustration Specific Animations */
+      .anim-swing {
+        animation: swing 3s ease-in-out infinite alternate;
+        transform-origin: top center;
+      }
+
+      @keyframes swing {
+        0% {
+          transform: rotate(-5deg);
+        }
+        100% {
+          transform: rotate(5deg);
+        }
+      }
+
+      .anim-float {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .anim-ride {
+        animation: ride 2s ease-in-out infinite;
+      }
+
+      @keyframes ride {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        25% {
+          transform: translateY(-3px) rotate(1deg);
+        }
+        75% {
+          transform: translateY(-2px) rotate(-1deg);
+        }
+      }
+
+      .anim-wiggle {
+        animation: wiggle 2.5s ease-in-out infinite;
+      }
+
+      @keyframes wiggle {
+        0%,
+        100% {
+          transform: rotate(0);
+        }
+        25% {
+          transform: rotate(3deg);
+        }
+        75% {
+          transform: rotate(-3deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .experience-slider-container::before,
+        .experience-slider-container::after {
+          height: 20px;
+        }
+
+        .experience-slide img {
+          height: 350px;
+        }
+      }
+      /* Bulge Animation */
+      .bulge-card {
+        background-color: transparent;
+        width: 100%;
+        aspect-ratio: 1/1;
+        cursor: pointer;
+        transition:
+          transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.6s ease;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+      }
+
+      .bulge-card:hover {
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        z-index: 10;
+      }
+
+      .bulge-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .bulge-card:hover img {
+        transform: scale(1.08);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header
+      class="top-0 left-0 right-0 bg-[#fff4e9] z-50 border-b border-[rgba(25,82,47,0.17)]"
+    >
+      <div
+        class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-3 md:px-4 py-4 flex items-center justify-center"
+      >
+        <img
+          src="/assets/images/logo.png"
+          alt="NOT FAR"
+          class="h-[60px] md:h-[73px] w-auto"
+        />
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="relative bg-[#fff4e9] overflow-hidden">
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-14 pt-12 md:pt-6 pb-0 md:pb-20"
+        >
+          <div class="flex flex-col lg:flex-row items-center justify-between">
+            <div class="max-w-[750px] text-left fade-in">
+              <h1
+                class="font-heading text-[50px] md:text-[70px] lg:text-[80px] xl:text-[92px] leading-none mb-3 md:mb-4"
+              >
+                <span class="text-black">Your Sweet Escape, <br /></span>
+                <span class="gradient-text">Not Far Away.</span>
+              </h1>
+              <p
+                class="font-desc text-[16px] md:text-[20px] text-black max-w-[650px] mb-8 md:mb-8"
+              >
+                <span>Discover a charming dessert haven tucked in the </span>
+                <span class="text-[#dd1f31] font-bold">Heart of Bandra </span>
+                <span>West. Where every bite feels like a little escape.</span>
+              </p>
+              <div
+                class="flex flex-col sm:flex-row gap-4 items-center justify-start"
+              >
+                <a
+                  href="#menu"
+                  target="_blank"
+                  class="font-btn text-[16px] md:text-[19px] btn-primary w-full sm:w-[200px] md:w-[220px] flex items-center justify-center gap-3"
+                >
+                  Explore Menu
+                  <img
+                    src="assets/icons/arrow.png"
+                    alt="arrow"
+                    class="w-4 h-4 md:w-5 md:h-5 object-contain"
+                  />
+                </a>
+                <button
+                  onclick="
+                    window.open(
+                      'https://share.google/fi4czukSrcSakJmCp',
+                      '_blank',
+                    )
+                  "
+                  class="font-btn text-[16px] md:text-[19px] btn-secondary w-full sm:w-[200px] md:w-[220px] flex items-center justify-center gap-3 cursor-pointer"
+                >
+                  Find Us
+                  <img
+                    src="assets/icons/map.png"
+                    alt="map"
+                    class="w-4 h-4 md:w-5 md:h-5 mb-1 object-contain"
+                  />
+                </button>
+              </div>
+            </div>
+            <div
+              class="lg:w-1/2 relative flex items-end justify-center lg:justify-end mt-2 md:mt-12 lg:mt-0"
+            >
+              <div
+                class="swiper hero-swiper relative w-full max-w-[400px] md:max-w-[700px] mr-2 md:-mr-14"
+              >
+                <div class="swiper-wrapper items-end">
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/1.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain anim-float"
+                      loading="lazy"
+                    />
+                  </div>
+                  <!-- Duplicating for smoother loop -->
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/2.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1] anim-wiggle"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/3.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain anim-float"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/4.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1] anim-wiggle"
+                      loading="lazy"
+                    />
+                  </div>
+                  <!-- <div class="swiper-slide">
+                    <img
+                      src="assets/img/5.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/6.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/7.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/8.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1]"
+                      loading="lazy"
+                    />
+                  </div> -->
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/9.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain anim-float"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/10.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1] anim-wiggle"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/11.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain anim-float"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="swiper-slide">
+                    <img
+                      src="assets/img/12.jpg"
+                      alt="Illustration"
+                      class="w-full h-auto object-contain transform scale-x-[-1] anim-wiggle"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bandra Brew & Bites Section -->
+      <section
+        id="about"
+        class="bg-[#56251c] pt-14 md:pt-20 pb-32 md:pb-12 fade-in overflow-hidden"
+      >
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-14"
+        >
+          <div class="flex flex-col lg:flex-row items-start justify-between">
+            <div class="text-white lg:w-1/2 relative">
+              <!--<p class="font-desc text-[20px] md:text-[24px] mb-3">About NOT FAR</p>-->
+              <h2
+                class="font-heading text-[50px] md:text-[80px] lg:text-[88px] leading-none mb-8"
+              >
+                Small Joys<br />are Not Far
+              </h2>
+              <div
+                class="font-desc text-[16px] md:text-[20px] space-y-8 max-w-[550px] mb-4"
+              >
+                <p>
+                  Not Far started with Pastry Chef Natasha and Farheen - two
+                  best friends.<br />
+                  Not only does the name come from their initials with a quiet
+                  play on Nat and Far, It also comes from a thought they both
+                  believed in from the start - good things in life, shouldn’t
+                  feel far away. Not good desserts. Not the little joys you come
+                  back to. Everything they make starts with good ingredients and
+                  ends just right. Freshly baked. Honestly good.
+                </p>
+              </div>
+              <!-- Bike Illustration moved to left side -->
+              <div
+                class="flex justify-center md:block w-[100%] md:w-[50%] lg:w-[60%]"
+              >
+                <img
+                  src="assets/images/about3.png"
+                  alt="Bike Illustration"
+                  class="w-[70%] md:w-full h-auto anim-ride"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div
+              class="relative lg:w-1/2 h-[350px] sm:h-[450px] md:h-[560px] w-full max-w-[500px] lg:max-w-none mx-auto mt-12 lg:mt-0"
+            >
+              <!-- Big image: store front / coffee cup -->
+              <!-- Big image: store front / coffee cup -->
+              <div
+                class="absolute right-0 top-0 w-[95%] md:w-[75%] h-[100%] md:h-[85%] md:h-full rounded-[20px] overflow-hidden z-0 shadow-lg reveal"
+              >
+                <video
+                  src="assets/about1.mp4"
+                  class="w-full h-full object-cover"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+              <!--<div-->
+              <!--  class="absolute right-0 top-0 w-[95%] md:w-[75%] h-[100%] md:h-[85%] md:h-full rounded-[20px] overflow-hidden z-0 shadow-lg"-->
+
+              <!--  <img-->
+              <!--    src="assets/images/about1.png"-->
+              <!--    alt="NOT FAR"-->
+              <!--    class="w-full h-full object-cover"-->
+              <!--    loading="lazy"-->
+              <!--  />-->
+              <!--</div>-->
+              <!-- Small image: food / overlapping image -->
+              <div
+                class="absolute left-0 md:-left-[5%] bottom-[-25%] md:bottom-[-15%] w-[55%] md:w-[55%] h-[50%] md:h-[55%] rounded-[20px] overflow-hidden z-10 shadow-2xl"
+              >
+                <img
+                  src="assets/images/about2.png"
+                  alt="NOT FAR image"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Indulgences Section -->
+      <section id="menu" class="bg-white py-16 md:py-20 relative">
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-14"
+        >
+          <div class="text-center mb-12 md:mb-16">
+            <h2
+              class="font-heading1 text-[50px] md:text-[80px] lg:text-[90px] text-black mb-3"
+            >
+              Signature Indulgences
+            </h2>
+            <p
+              class="font-desc text-[18px] md:text-[24px] text-[#56251c] font-black uppercase tracking-wide"
+            >
+              Made to melt your mood
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-4 max-w-[1300px] mx-auto"
+          >
+            <!-- Cupcakes -->
+            <div class="flex flex-col items-center">
+              <div class="bulge-card mb-4">
+                <img
+                  src="assets/images/sign1.png"
+                  alt="Cupcakes"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                class="font-desc text-[22px] md:text-[26px] text-black text-center"
+              >
+                Cupcakes
+              </h3>
+            </div>
+
+            <!-- Cookies -->
+            <div class="flex flex-col items-center">
+              <div class="bulge-card mb-4">
+                <img
+                  src="assets/images/sign2.png"
+                  alt="Cookies"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                class="font-desc text-[22px] md:text-[26px] text-black text-center"
+              >
+                Cookies
+              </h3>
+            </div>
+
+            <!-- Ice-cream -->
+            <div class="flex flex-col items-center">
+              <div class="bulge-card mb-4">
+                <img
+                  src="assets/images/sign3.png"
+                  alt="Ice-cream"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                class="font-desc text-[22px] md:text-[26px] text-black text-center"
+              >
+                Ice-cream
+              </h3>
+            </div>
+
+            <!-- Coffee -->
+            <div class="flex flex-col items-center">
+              <div class="bulge-card mb-4">
+                <img
+                  src="assets/images/sign4.png"
+                  alt="Coffee"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <h3
+                class="font-desc text-[22px] md:text-[26px] text-black text-center"
+              >
+                Coffee
+              </h3>
+            </div>
+          </div>
+
+          <div class="text-center mt-10 md:mt-16">
+            <button
+              onclick="
+                window.open('https://share.google/fi4czukSrcSakJmCp', '_blank')
+              "
+              class="font-btn text-[16px] md:text-[19px] inline-flex items-center gap-2 px-12 py-2 bg-[#ff0000] text-white rounded-[16px] hover:scale-105 transition-transform cursor-pointer"
+            >
+              View Full Menu
+              <img
+                src="assets/icons/arrow.png"
+                alt="arrow"
+                class="w-4 h-4 md:w-5 md:h-5 object-contain"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section
+        id="experience"
+        class="bg-white pt-2 md:pb-10 md:pt-5 relative fade-in"
+      >
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto"
+        >
+          <div
+            class="text-center mb-4 md:mb-4 px-4 md:px-14 max-w-[978px] mx-auto"
+          >
+            <h2
+              class="font-heading1 text-[50px] md:text-[80px] lg:text-[90px] text-black mb-4 md:mb-3"
+            >
+              The Experience
+            </h2>
+            <p class="font-desc text-[16px] md:text-[20px] text-black">
+              Step into a cozy, inviting space where every detail is designed to
+              make you stay a little longer. Perfect for late-night cravings,
+              quick dessert dates, or just treating yourself.
+            </p>
+          </div>
+
+          <div class="experience-slider-container">
+            <div class="swiper experience-swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e1.png"
+                    alt="Experience 1"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e2.png"
+                    alt="Experience 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e3.png"
+                    alt="Experience 3"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e4.png"
+                    alt="Experience 4"
+                    loading="lazy"
+                  />
+                </div>
+                <!-- Repeats for smoother loop -->
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e1.png"
+                    alt="Experience 1"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e2.png"
+                    alt="Experience 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e3.png"
+                    alt="Experience 3"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e4.png"
+                    alt="Experience 4"
+                    loading="lazy"
+                  />
+                </div>
+                <!-- Repeats for smoother loop -->
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e1.png"
+                    alt="Experience 1"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e2.png"
+                    alt="Experience 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e3.png"
+                    alt="Experience 3"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e4.png"
+                    alt="Experience 4"
+                    loading="lazy"
+                  />
+                </div>
+                <!-- Repeats for smoother loop -->
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e1.png"
+                    alt="Experience 1"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e2.png"
+                    alt="Experience 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e3.png"
+                    alt="Experience 3"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e4.png"
+                    alt="Experience 4"
+                    loading="lazy"
+                  />
+                </div>
+                <!-- Repeats for smoother loop -->
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e1.png"
+                    alt="Experience 1"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e2.png"
+                    alt="Experience 2"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e3.png"
+                    alt="Experience 3"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="swiper-slide experience-slide">
+                  <img
+                    src="assets/images/e4.png"
+                    alt="Experience 4"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Find Your Way Section -->
+      <section id="location" class="bg-white pt-0 pb-12 md:pt-0 md:pb-20">
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] pt-8 md:pt-0 min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-14"
+        >
+          <!-- Unified Location & Experience Card -->
+          <div
+            class="relative bg-[#56251c] rounded-[20px] md:rounded-[40px] px-6 py-10 md:py-8 overflow-hidden w-full mx-auto"
+          >
+            <!-- Left Image (Waffles) -->
+            <div
+              class="hidden lg:block absolute left-[-9%] 2xl:left-[-6%] bottom-[-30px] w-[300px] h-[340px] z-0"
+            >
+              <img
+                src="assets/images/f1.png"
+                alt="Waffles Stack"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <!-- Right Image (Cookies) -->
+            <div
+              class="hidden lg:block absolute right-[-20px] 2xl:right-[-0] md:bottom-[-30%] bottom-[-30px] md:w-[280px] w-[220px] h-[380px] z-0"
+            >
+              <img
+                src="assets/images/f2.png"
+                alt="Cookies Stack"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <!-- Center Content -->
+            <div
+              class="relative z-10 text-center max-w-[850px] mx-auto text-white"
+            >
+              <h2
+                class="font-heading1 text-[50px] md:text-[80px] lg:text-[90px] leading-tight mb-4"
+              >
+                Find Your Way to NOT FAR
+              </h2>
+
+              <div
+                class="flex flex-col md:flex-row gap-3 md:gap-5 items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-[24px] h-[28px] mt-0 md:mt-2 flex-shrink-0"
+                  fill="none"
+                  viewBox="0 0 21 25.3492"
+                >
+                  <path
+                    d="M10.5 22.0494L16.2746 16.2746C19.4639 13.0854 19.4639 7.91456 16.2746 4.72529C13.0854 1.53601 7.91456 1.53601 4.72529 4.72529C1.53601 7.91456 1.53601 13.0854 4.72529 16.2746L10.5 22.0494ZM10.5 25.3492L3.07538 17.9246C-1.02513 13.824 -1.02513 7.17588 3.07538 3.07538C7.17588 -1.02513 13.824 -1.02513 17.9246 3.07538C22.0251 7.17588 22.0251 13.824 17.9246 17.9246L10.5 25.3492ZM10.5 12.8333C11.7887 12.8333 12.8333 11.7887 12.8333 10.5C12.8333 9.21132 11.7887 8.16666 10.5 8.16666C9.21129 8.16666 8.16666 9.21132 8.16666 10.5C8.16666 11.7887 9.21129 12.8333 10.5 12.8333ZM10.5 15.1666C7.92266 15.1666 5.83333 13.0773 5.83333 10.5C5.83333 7.92266 7.92266 5.83333 10.5 5.83333C13.0773 5.83333 15.1666 7.92266 15.1666 10.5C15.1666 13.0773 13.0773 15.1666 10.5 15.1666Z"
+                    fill="white"
+                  />
+                </svg>
+                <p class="font-desc text-[18px] md:text-[20px]">
+                  Located in the heart of Bandra West, NOT FAR is tucked just
+                  behind Janta Bar and Zaatar W Zeit, inside Isabella Co-op
+                  Housing Society on Dr. Ambedkar Road.
+                </p>
+              </div>
+
+              <p class="font-desc text-[18px] md:text-[20px] mb-8">
+                A sweet escape in Pali Village — exactly where you'd want it to
+                be.
+              </p>
+
+              <div
+                class="flex flex-col sm:flex-row gap-5 items-center justify-center"
+              >
+                <a
+                  href="https://share.google/fi4czukSrcSakJmCp"
+                  target="_blank"
+                  class="text-[16px] md:text-[19px] font-btn btn-primary w-full sm:w-[220px] !bg-[#ff0000] flex items-center justify-center"
+                  style="border: 2px solid #dd1f31"
+                  >Explore Menu</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sweet Talk Section -->
+      <section id="testimonials" class="bg-[#fff4e9] pt-12 md:pt-16 pb-0">
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-16"
+        >
+          <div class="relative text-center mb-10 md:mb-16">
+            <!-- Left Illustration: Girl on swing -->
+            <div
+              class="absolute -left-4 sm:left-[-2%] -top-12 md:top-[-39%] w-[80px] sm:w-[120px] md:w-[180px] lg:w-[200px] xl:w-[230px] z-30 reveal"
+            >
+              <img
+                src="assets/images/talk1.png"
+                alt="Illustration"
+                class="w-full h-auto anim-swing"
+              />
+            </div>
+
+            <h2
+              class="font-heading1 text-[50px] md:text-[80px] lg:text-[90px] text-black"
+            >
+              Sweet Talk
+            </h2>
+            <p
+              class="font-desc text-[18px] md:text-[20px] text-black max-w-[600px] mx-auto"
+            >
+              See why NOT FAR is Bandra's best-kept dessert secret.
+            </p>
+
+            <!-- Right Illustration: Girls on bike -->
+            <div
+              class="absolute -right-4 sm:right-[-2%] bottom-[50%] md:bottom-[-39%] w-[100px] sm:w-[130px] md:w-[200px] lg:w-[200px] xl:w-[250px] z-30 reveal"
+            >
+              <img
+                src="assets/images/talk2.png"
+                alt="Illustration"
+                class="w-full h-auto anim-ride"
+              />
+            </div>
+          </div>
+
+          <div
+            class="bg-[#ffdce4] rounded-[30px] md:rounded-[40px] py-8 md:py-12 px-6 md:px-8 w-full mx-auto mb-[-80px] md:mb-[-150px] relative z-20 shadow-xl"
+          >
+            <div
+              class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8 px-2"
+            >
+              <div class="flex items-center gap-4">
+                <img
+                  src="assets/images/insta.png"
+                  alt="Instagram"
+                  class="w-[40px] h-[40px]"
+                />
+                <p class="font-desc text-[18px] md:text-[20px] text-black">
+                  notfar.bandrawest
+                </p>
+              </div>
+              <button
+                onclick="
+                  window.open('https://www.instagram.com/notfar.co', '_blank')
+                "
+                class="font-btn text-[16px] md:text-[19px] bg-[#ff0000] text-white px-10 py-2 rounded-[15px] inline-flex items-center gap-3 hover:scale-105 transition-transform cursor-pointer"
+              >
+                View on Instagram
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                  ></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-6 md:gap-4">
+              <!-- Row 1 -->
+              <div class="instagram-post md:col-span-3 h-[200px] md:h-[280px]">
+                <img src="assets/images/i1.png" alt="Instagram 1" />
+              </div>
+
+              <div class="instagram-post md:col-span-3 h-[200px] md:h-[280px]">
+                <img src="assets/images/i2.png" alt="Instagram 2" />
+                <div
+                  class="instagram-label bottom-left scale-[0.7] sm:scale-90 md:scale-100 origin-left"
+                >
+                  <img src="assets/images/icon.png" alt="User" />
+                  <div class="font-desc label-pill">
+                    Obsessed with their waffles!
+                  </div>
+                </div>
+              </div>
+
+              <div class="instagram-post md:col-span-5 h-[200px] md:h-[280px]">
+                <img src="assets/images/i3.png" alt="Instagram 3" />
+                <div
+                  class="instagram-label top-right scale-[0.7] sm:scale-90 md:scale-100 origin-right"
+                >
+                  <img src="assets/images/icon.png" alt="User" />
+                  <div class="label-pill">
+                    Best late-night dessert<br />
+                    spot in Bandra
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="instagram-post md:col-span-4 h-[200px] md:h-[280px]">
+                <img src="assets/images/i4.png" alt="Instagram 4" />
+                <div
+                  class="instagram-label bottom-right scale-[0.7] sm:scale-90 md:scale-100 origin-right"
+                >
+                  <img src="assets/images/icon.png" alt="User" />
+                  <div class="label-pill">
+                    Best late-night dessert<br />
+                    spot in Bandra
+                  </div>
+                </div>
+              </div>
+
+              <div class="instagram-post md:col-span-3 h-[200px] md:h-[280px]">
+                <img src="assets/images/i5.png" alt="Instagram 5" />
+              </div>
+
+              <div class="instagram-post md:col-span-4 h-[200px] md:h-[280px]">
+                <img src="assets/images/i6.png" alt="Instagram 6" />
+                <div
+                  class="instagram-label top-right scale-[0.7] sm:scale-90 md:scale-100 origin-right"
+                >
+                  <img src="assets/images/icon.png" alt="User" />
+                  <div class="label-pill">Hidden gem</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dessert Stop CTA Section -->
+      <section
+        id="cta"
+        class="relative overflow-hidden pt-36 md:pt-60 pb-24 md:pb-36 mt-[-1px]"
+      >
+        <div
+          class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url(&quot;assets/images/tbg.png&quot;)"
+        >
+          <div class="absolute inset-0 bg-black/[0.35]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-[700px] mx-auto px-4 text-center">
+          <h2
+            class="font-heading1 text-[50px] md:text-[90px] lg:text-[100px] text-white mb-10 leading-tight"
+          >
+            “Your Next Dessert Stop is Not Far.”
+          </h2>
+
+          <div
+            class="flex flex-col sm:flex-row gap-5 items-center justify-center"
+          >
+            <button
+              onclick="
+                window.open('https://share.google/fi4czukSrcSakJmCp', '_blank')
+              "
+              class="font-btn btn-primary text-[16px] md:text-[19px] w-full sm:w-[220px] !bg-[#ff0000] cursor-pointer"
+              style="border: 2px solid #dd1f31"
+            >
+              Visit Us
+            </button>
+            <button
+              onclick="
+                window.open('https://share.google/fi4czukSrcSakJmCp', '_blank')
+              "
+              class="font-btn btn-secondary-white text-[16px] md:text-[19px] w-full sm:w-[220px] cursor-pointer"
+            >
+              Order Now
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#FFF4E9] footer-section">
+      <div
+        class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] mx-auto px-4 md:px-14 py-8 md:py-12"
+      >
+        <!-- Huge NOT FAR with Donut O -->
+        <div class="flex items-center mb-3 md:mb-0 justify-center">
+          <h2
+            class="font-heading text-[120px] md:text-[280px] lg:text-[350px] text-[#dd1f31] tracking-wide leading-none flex items-center"
+          >
+            <span>NOT FAR</span>
+          </h2>
+        </div>
+
+        <!-- Info Columns -->
+        <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Address -->
+          <div class="flex gap-4">
+            <div class="mt-4">
+              <img
+                src="assets/images/address.png"
+                alt="Address"
+                class="w-5 h-6"
+              />
+            </div>
+            <div>
+              <h3 class="font-desc font-[600] text-[18px] md:text-[20px] mb-1">
+                Address:
+              </h3>
+              <p class="font-desc text-[16px] md:text-[18px] leading-relaxed">
+                Pali Hill, Bandra,<br />
+                Mumbai
+              </p>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="flex gap-4">
+            <div class="mt-4">
+              <img
+                src="assets/images/insta.png"
+                alt="Instagram"
+                class="w-8 h-8"
+              />
+            </div>
+            <div>
+              <h3 class="font-desc font-[600] text-[18px] md:text-[20px] mb-1">
+                Instagram:
+              </h3>
+              <p class="font-desc text-[16px] md:text-[18px]">
+                @notfar.bandrawest
+              </p>
+            </div>
+          </div>
+
+          <!-- Timings -->
+          <div class="flex gap-4">
+            <div class="mt-4">
+              <svg
+                class="w-6 h-6 text-black"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-desc font-[600] text-[18px] md:text-[20px] mb-1">
+                Timings:
+              </h3>
+              <p class="font-desc text-[16px] md:text-[18px]">
+                Open Mon–Sun | 11am – 12am
+              </p>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <!--<div class="flex gap-4">-->
+          <!--    <div class="mt-4 text-black">-->
+          <!--        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">-->
+          <!--            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>-->
+          <!--            <circle cx="12" cy="10" r="3"></circle>-->
+          <!--        </svg>-->
+          <!--    </div>-->
+          <!--    <div>-->
+          <!--        <h3 class="font-desc font-[600] text-[18px] md:text-[20px] mb-1">Delivery Platforms:</h3>-->
+          <!--        <p class="font-desc text-[16px] md:text-[18px]">-->
+          <!--            <span class="text-[#FF8400] font-semibold">SWIGGY</span>-->
+          <!--            <span class="text-[#FF8400] mx-1">|</span>-->
+          <!--            <span class="text-[#FF0000] font-semibold">zomato</span>-->
+          <!--        </p>-->
+          <!--    </div>-->
+          <!--</div>-->
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="bg-black py-4">
+        <div
+          class="max-w-[1440px] 2xl:max-w-[1536px] min-[1920px]:max-w-[1800px] px-4 md:px-14 mx-auto flex justify-between items-center text-white font-desc text-[14px] md:text-[17px]"
+        >
+          <p>@2026. All rights reserved</p>
+          <p>
+            <span>Developed By</span>
+            <a
+              href="https://buzzlinkstudios.com/"
+              target="_blank"
+              class="hover:text-gray-300 transition-colors"
+              >Buzzlink Studios</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Simple JavaScript for smooth interactions -->
+    <script>
+      // Initialize Hero Swiper
+      const heroSwiper = new Swiper(".hero-swiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        speed: 2000,
+        autoplay: {
+          delay: 1500,
+          disableOnInteraction: false,
+        },
+        watchSlidesProgress: true,
+        breakpoints: {
+          768: {
+            slidesPerView: 1.5,
+          },
+        },
+      });
+
+      // Initialize Swiper
+      const swiper = new Swiper(".experience-swiper", {
+        slidesPerView: 1.5,
+        spaceBetween: 0,
+        loop: true,
+        speed: 8000,
+        autoplay: {
+          delay: 0,
+          disableOnInteraction: false,
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 2.5,
+          },
+          1024: {
+            slidesPerView: 3.5,
+          },
+          1440: {
+            slidesPerView: 4.5,
+          },
+        },
+      });
+
+      // Smooth scroll for all links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Add fade-in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll("section").forEach((section) => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
